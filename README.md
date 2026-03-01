@@ -254,6 +254,28 @@ src/main/java/com/company/polizasapi/
 
 ---
 
+## Pruebas unitarias
+
+Para ejecutar los tests:
+```bash
+mvn test
+```
+
+Cobertura de casos implementados:
+
+| Test | Descripción |
+|---|---|
+| `renovar_polizaCancelada` | Renovar póliza CANCELADA lanza excepción |
+| `renovar_polizaActiva` | IPC se aplica correctamente al cánon y prima |
+| `cancelar_poliza` | Cancela en cascada todos los riesgos ACTIVOS |
+| `cancelar_polizaYaCancelada` | Cancelar póliza ya CANCELADA lanza excepción |
+| `agregarRiesgo_polizaIndividual` | Agregar riesgo a INDIVIDUAL lanza excepción |
+| `agregarRiesgo_polizaColectiva` | Riesgo se guarda correctamente en COLECTIVA |
+| `cancelarRiesgo_yaCancelado` | Cancelar riesgo ya CANCELADO lanza excepción |
+| `renovar_polizaInexistente` | Póliza no encontrada lanza EntityNotFoundException |
+
+---
+
 ## Autor
 
 **Robert Santiago Santana Ortega**
