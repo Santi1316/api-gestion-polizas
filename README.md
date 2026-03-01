@@ -30,9 +30,10 @@ desarrollada como parte de la prueba técnica para Desarrollador TI Sénior.
 
 ### Pasos
 
-**1. Clonar o descomprimir el proyecto**
+**1. Clonar el repositorio**
 ```bash
-cd polizas-api
+git clone https://github.com/Santi1316/api-gestion-polizas.git
+cd api-gestion-polizas
 ```
 
 **2. Compilar y ejecutar**
@@ -204,7 +205,7 @@ src/main/java/com/company/polizasapi/
 ├── config/
 │   ├── ApiKeyFilter.java               → Filtro de seguridad por API Key
 │   ├── DataInitializer.java            → Carga de datos de prueba al inicio
-│   └── PolizaMapper.java               → Conversión Entity → DTO
+│   └── PolizaConstants.java            → Constantes globales del dominio
 │
 ├── controller/
 │   ├── PolizaController.java           → Endpoints de pólizas
@@ -219,6 +220,9 @@ src/main/java/com/company/polizasapi/
 ├── exception/
 │   ├── BusinessException.java          → Excepción para reglas de negocio
 │   └── GlobalExceptionHandler.java     → Manejo centralizado de errores
+│
+├── mapper/
+│   └── PolizaMapper.java               → Conversión Entity → DTO
 │
 ├── model/
 │   ├── Poliza.java                     → Entidad póliza
@@ -246,6 +250,8 @@ src/main/java/com/company/polizasapi/
 
 **Transacciones** — Las operaciones de escritura usan `@Transactional` y las de lectura `@Transactional(readOnly = true)` para optimizar el rendimiento.
 
+**Constantes centralizadas** — `PolizaConstants` agrupa todos los mensajes de error y nombres de eventos, eliminando magic strings dispersos en el código.
+
 ---
 
 ## Autor
@@ -266,3 +272,5 @@ Desarrollador de Software Backend — Bogotá D.C., Colombia
   el rendimiento desde la capa de servicio.
 - **Constantes centralizadas** en `PolizaConstants` para eliminar
   magic strings y facilitar el mantenimiento.
+- **Capa `mapper/` independiente** para separar la responsabilidad
+  de conversión entre entidades y DTOs del resto de la configuración.
