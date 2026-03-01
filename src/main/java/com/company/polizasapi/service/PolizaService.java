@@ -111,8 +111,14 @@ public class PolizaService {
     public Riesgo agregarRiesgo(Long polizaId, PolizaDTO.AgregarRiesgoRequest req) {
         Poliza poliza = buscarPolizaOFallar(polizaId);
 
-        if (poliza.getTipo() != TipoPoliza.COLECTIVA)
+        if (poliza.getTipo() == TipoPoliza.INDIVIDUAL)
             throw new BusinessException(PolizaConstants.ERR_SOLO_COLECTIVA);
+
+        long riesgosActivos = poliza.getRiesgos().stream()
+                .filter(r -> r.getEstado() == Riesgo.EstadoRiesgo.ACTIVO)
+                .count();
+        if (riesgosActivos >= 1 && poliza.getTipo() == TipoPoliza.INDIVIDUAL)
+            throw new BusinessException(PolizaConstants.ERR_INDIVIDUAL_MAX_RIESGO);
 
         if (poliza.getEstado() == EstadoPoliza.CANCELADA)
             throw new BusinessException(PolizaConstants.ERR_POLIZA_CANCELADA);
@@ -150,7 +156,7 @@ public class PolizaService {
         return guardado;
     }
 
-    public Poliza buscarPolizaOFallar(Long id) {
+    private Poliza buscarPolizaOFallar(Long id) {
         return polizaRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Póliza no encontrada id: " + id));
     }

@@ -4,7 +4,7 @@
  * @since 2026
  */
 
-package com.company.polizasapi.config;
+package com.company.polizasapi.mapper;
 
 import com.company.polizasapi.dto.PolizaDTO;
 import com.company.polizasapi.dto.RiesgoDTO;

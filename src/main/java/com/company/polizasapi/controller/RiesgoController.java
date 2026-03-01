@@ -6,7 +6,7 @@
 
 package com.company.polizasapi.controller;
 
-import com.company.polizasapi.config.PolizaMapper;
+import com.company.polizasapi.mapper.PolizaMapper;
 import com.company.polizasapi.dto.ApiResponse;
 import com.company.polizasapi.dto.RiesgoDTO;
 import com.company.polizasapi.service.PolizaService;

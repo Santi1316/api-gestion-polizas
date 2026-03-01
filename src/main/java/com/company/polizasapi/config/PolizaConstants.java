@@ -22,4 +22,5 @@ public final class PolizaConstants {
     public static final String ERR_SOLO_COLECTIVA        = "Solo las pólizas COLECTIVAS permiten agregar riesgos.";
     public static final String ERR_RIESGO_YA_CANCELADO   = "El riesgo ya se encuentra en estado CANCELADO.";
     public static final String ERR_RIESGO_INDIVIDUAL     = "Para cancelar este riesgo, cancele la póliza directamente.";
+    public static final String ERR_INDIVIDUAL_MAX_RIESGO = "Una póliza INDIVIDUAL solo puede tener 1 riesgo activo.";
 }
